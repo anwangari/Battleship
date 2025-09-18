@@ -59,4 +59,21 @@ describe('Gameboard', () => {
     const result = gameboard.receiveAttack(1, 1);
     expect(result).toBe('already-attacked');
   });
+
+  test('should report when all ships are sunk', () => {
+    gameboard.placeShip(1, 0, 0, 'horizontal');
+    gameboard.placeShip(1, 2, 2, 'horizontal');
+    
+    expect(gameboard.allShipsSunk()).toBe(false);
+    
+    gameboard.receiveAttack(0, 0); // Hit first ship
+    expect(gameboard.allShipsSunk()).toBe(false);
+    
+    gameboard.receiveAttack(2, 2); // Hit second ship
+    expect(gameboard.allShipsSunk()).toBe(true);
+  });
+
+  test('should report false when no ships placed', () => {
+    expect(gameboard.allShipsSunk()).toBe(false);
+  });
 });
