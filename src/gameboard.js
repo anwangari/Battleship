@@ -5,6 +5,7 @@ class Gameboard {
     this.board = Array(10).fill(null).map(() => Array(10).fill(null));
     this.ships = [];
     this.missedAttacks = new Set();
+    this.hitAttacks = new Set();
   }
 
   placeShip(length, x, y, orientation) {
@@ -41,6 +42,28 @@ class Gameboard {
     }
     
     return true;
+  }
+
+  receiveAttack(x, y) {
+    const coordinate = `${x},${y}`;
+    
+    // Check if already attacked
+    if (this.missedAttacks.has(coordinate) || this.hitAttacks.has(coordinate)) {
+      return 'already-attacked';
+    }
+    
+    const target = this.board[y][x];
+    
+    if (target === null) {
+      // Miss
+      this.missedAttacks.add(coordinate);
+      return 'miss';
+    } else {
+      // Hit
+      this.hitAttacks.add(coordinate);
+      target.hit();
+      return 'hit';
+    }
   }
 }
 

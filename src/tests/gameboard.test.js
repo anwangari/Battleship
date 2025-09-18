@@ -30,4 +30,33 @@ describe('Gameboard', () => {
     const result = gameboard.placeShip(4, 0, 8, 'vertical');
     expect(result).toBe(false);
   });
+
+  test('should not place overlapping ships', () => {
+    gameboard.placeShip(3, 2, 2, 'horizontal');
+    const result = gameboard.placeShip(2, 3, 1, 'vertical');
+    expect(result).toBe(false);
+  });
+
+  test('should receive attack and hit ship', () => {
+    gameboard.placeShip(3, 1, 1, 'horizontal');
+    const result = gameboard.receiveAttack(2, 1);
+    expect(result).toBe('hit');
+  });
+
+  test('should receive attack and miss', () => {
+    gameboard.placeShip(2, 0, 0, 'horizontal');
+    const result = gameboard.receiveAttack(5, 5);
+    expect(result).toBe('miss');
+  });
+
+  test('should track missed attacks', () => {
+    gameboard.receiveAttack(3, 4);
+    expect(gameboard.missedAttacks.has('3,4')).toBe(true);
+  });
+
+  test('should not allow attacking same coordinate twice', () => {
+    gameboard.receiveAttack(1, 1);
+    const result = gameboard.receiveAttack(1, 1);
+    expect(result).toBe('already-attacked');
+  });
 });
